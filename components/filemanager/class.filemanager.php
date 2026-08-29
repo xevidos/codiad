@@ -403,7 +403,11 @@ class Filemanager extends Common {
 		
 		if( is_dir( $dir ) ) {
 			
-			$handle = opendir( $dir );
+			$handle = @opendir( $dir );
+			if( $handle === false ) {
+				
+				return false;
+			}
 			while( false !== ( $entry = readdir( $handle ) ) ) {
 				
 				if( $entry != "." && $entry != ".." ) {
@@ -580,10 +584,10 @@ class Filemanager extends Common {
 					
 					if ( mb_check_encoding( $output, 'ISO-8859-1' ) ) {
 						
-						$output = utf8_encode( $output );
+						$output = mb_convert_encoding( $output, 'UTF-8', 'ISO-8859-1' );
 					} else {
 						
-						$output = mb_convert_encoding( $content, 'UTF-8' );
+						$output = mb_convert_encoding( $output, 'UTF-8' );
 					}
 				}
 			}

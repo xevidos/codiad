@@ -16,6 +16,7 @@ class Active extends Common {
 	
 	public $path        = "";
 	public $new_path    = "";
+	public $username    = "";
 	
 	//////////////////////////////////////////////////////////////////
 	// METHODS
