@@ -164,7 +164,7 @@ class Settings {
 			
 			case( "exit" ):
 				
-				exit( $return );
+				exit( $return === null ? "" : $return );
 			break;
 			
 			case( "return" ):

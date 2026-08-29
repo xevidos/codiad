@@ -17,6 +17,10 @@ class Install {
 	public $sql = null;
 	public $users = "";
 	public $workspace = "";
+	public $project_name = "";
+	public $project_path = "";
+	public $username = "";
+	public $password = "";
 	
 	function __construct() {
 		

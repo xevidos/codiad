@@ -23,6 +23,7 @@ class Project extends Common {
 	public $projects = array();
 	public $no_return = false;
 	public $assigned = false;
+	public $project_id = '';
 	public $command_exec = '';
 	public $user = '';
 	

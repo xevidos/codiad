@@ -14,6 +14,11 @@ class User {
 	// PROPERTIES
 	//////////////////////////////////////////////////////////////////
 	
+	public $username = "";
+	public $password = "";
+	public $project = "";
+	public $users = array();
+	
 	//////////////////////////////////////////////////////////////////
 	// METHODS
 	//////////////////////////////////////////////////////////////////
@@ -263,6 +268,7 @@ class User {
 	
 	public function CheckDuplicate() {
 		
+		$this->users = $this->list_users();
 		$pass = true;
 		foreach( $this->users as $user => $data ) {
 			
@@ -377,6 +383,7 @@ class User {
 	
 	public function Verify() {
 			
+		$this->users = $this->list_users();
 		$pass = 'false';
 		foreach( $this->users as $user => $data ) {
 			
